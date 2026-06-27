@@ -1,5 +1,15 @@
 # EKF GPS-Spoofing Detector
 
+> **TL;DR** — An Extended Kalman Filter fusing GPS + IMU that detects GPS spoofing via a
+> chi-square (NIS) test + CUSUM change detector. Clean tracking at **1.56 m RMSE, 0 false
+> alarms**; catches jump and replay instantly and slow drift via CUSUM.
+
+### Quickstart
+```bash
+pip install -r requirements.txt
+python cli.py demo          # all spoofing scenarios (none/jump/replay/drift) + metrics
+```
+
 Fuses **GPS + IMU** with an **Extended Kalman Filter** for vehicle localization, and detects
 **GPS spoofing** attacks by running a statistical consistency test on the filter's innovations.
 The navigation/sensing layer of an autonomous-vehicle security stack — where attacks target
